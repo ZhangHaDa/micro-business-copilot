@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微营智策 - 小微零售经营智能体</title>
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <p class="brand">微企罗盘</p>
+        <h1>微营智策 Agent</h1>
+    </div>
+    <div class="header-actions">
+        <span class="status-dot"><i></i>演示数据</span>
+        <button id="refreshButton" type="button">刷新数据</button>
+    </div>
+</header>
+
+<main>
+    <section class="summary-band" aria-labelledby="summaryTitle">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">经营驾驶舱</p>
+                <h2 id="summaryTitle">近 7 日经营概览</h2>
+            </div>
+            <p id="lastUpdated" class="muted">正在读取...</p>
+        </div>
+        <div id="metricGrid" class="metric-grid" aria-live="polite"></div>
+    </section>
+
+    <div class="workspace-grid">
+        <section class="tool-panel agent-panel" aria-labelledby="agentTitle">
+            <div class="section-heading compact">
+                <div>
+                    <p class="eyebrow">AI 经营顾问</p>
+                    <h2 id="agentTitle">基于真实数据给出行动建议</h2>
+                </div>
+                <span id="agentMode" class="mode-badge">待分析</span>
+            </div>
+            <div class="prompt-row" aria-label="推荐问题">
+                <button class="prompt-chip" data-prompt="最近销售额为什么下降？今天应该先做什么？" type="button">分析销售下降</button>
+                <button class="prompt-chip" data-prompt="哪些商品存在库存风险？请给出补货和促销建议。" type="button">检查库存风险</button>
+                <button class="prompt-chip" data-prompt="当前现金流是否健康？请给出三条可执行建议。" type="button">诊断现金流</button>
+            </div>
+            <form id="agentForm" class="agent-form">
+                <label for="question">经营问题</label>
+                <textarea id="question" maxlength="500" rows="3" placeholder="例如：最近利润为什么下降？" required></textarea>
+                <div class="form-footer">
+                    <span class="muted">Agent 会先调用经营数据工具，再生成结论</span>
+                    <button id="askButton" type="submit">开始分析</button>
+                </div>
+            </form>
+            <div id="answer" class="answer-box" aria-live="polite">
+                选择一个问题，查看数据驱动的经营建议。
+            </div>
+            <ul id="evidenceList" class="evidence-list"></ul>
+        </section>
+
+        <section class="tool-panel" aria-labelledby="riskTitle">
+            <div class="section-heading compact">
+                <div>
+                    <p class="eyebrow">风险雷达</p>
+                    <h2 id="riskTitle">需要优先处理</h2>
+                </div>
+            </div>
+            <div id="riskList" class="risk-list"></div>
+        </section>
+    </div>
+
+    <section class="data-band" aria-labelledby="trendTitle">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">经营趋势</p>
+                <h2 id="trendTitle">销售额与订单量</h2>
+            </div>
+        </div>
+        <div id="trendChart" class="trend-chart"></div>
+    </section>
+
+    <section class="data-band" aria-labelledby="inventoryTitle">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">库存周转</p>
+                <h2 id="inventoryTitle">商品健康度</h2>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>商品</th>
+                    <th>分类</th>
+                    <th>库存</th>
+                    <th>可售天数</th>
+                    <th>库存金额</th>
+                    <th>状态</th>
+                </tr>
+                </thead>
+                <tbody id="inventoryBody"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer>微企罗盘参赛 Demo · 数据均为模拟样例，不构成金融建议</footer>
+<script src="/app.js"></script>
+</body>
+</html>

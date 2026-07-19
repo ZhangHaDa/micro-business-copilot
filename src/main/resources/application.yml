@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: micro-business-copilot
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/micro_business_copilot?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:change-me}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+  ai:
+    openai:
+      # Spring AI appends /v1/chat/completions, so keep the base URL at the host level.
+      base-url: ${BEEAPI_BASE_URL:https://beeapi.ai}
+      api-key: ${BEEAPI_API_KEY:demo-key-not-set}
+      chat:
+        options:
+          model: ${BEEAPI_MODEL:gpt-5.4}
+          temperature: 0.2
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  ai:
+    enabled: ${AI_ENABLED:true}
+    api-key: ${BEEAPI_API_KEY:demo-key-not-set}

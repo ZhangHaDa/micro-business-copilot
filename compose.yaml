@@ -1,0 +1,20 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: micro-business-mysql
+    environment:
+      MYSQL_DATABASE: micro_business_copilot
+      MYSQL_ROOT_PASSWORD: change-me
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - micro-business-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pchange-me"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  micro-business-mysql-data:
